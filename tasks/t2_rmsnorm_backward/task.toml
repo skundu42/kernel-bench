@@ -1,0 +1,47 @@
+schema_version = "1.4"
+artifacts = ["/workspace/submission"]
+
+[task]
+name = "skundu42/kernel-bench-t2-rmsnorm-backward"
+version = "0.1.0"
+description = "Write a fused CUDA or Triton backward kernel for RMSNorm computing both dx and dweight without autograd."
+keywords = ["gpu", "cuda", "triton", "rmsnorm", "backward", "training", "tier-2"]
+
+[[task.authors]]
+name = "GPU Kernel Eval Contributors"
+
+[metadata]
+tier = 2
+difficulty = "medium"
+category = "training-backward"
+allowed_stack = "cuda_or_triton"
+roofline_mode = "memory"
+tags = ["rmsnorm", "backward", "two-stage-reduction", "fp16", "bf16"]
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+build_timeout_sec = 900.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 51200
+gpus = 1
+gpu_types = ["L4", "H100"]
+workdir = "/workspace"
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 51200
+gpus = 1
+gpu_types = ["L4", "H100"]
+workdir = "/workspace"

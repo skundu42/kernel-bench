@@ -1,0 +1,47 @@
+schema_version = "1.4"
+artifacts = ["/workspace/submission"]
+
+[task]
+name = "skundu42/kernel-bench-t3-segmented-prefix-scan"
+version = "0.1.0"
+description = "Write a custom CUDA C++ (__global__) multi-block segmented inclusive prefix sum over CSR offsets without Thrust or CUB."
+keywords = ["gpu", "cuda", "cuda-cpp", "prefix-scan", "segmented-scan", "tier-3"]
+
+[[task.authors]]
+name = "GPU Kernel Eval Contributors"
+
+[metadata]
+tier = 3
+difficulty = "hard"
+category = "parallel-algorithms"
+allowed_stack = "cuda_cpp_only"
+roofline_mode = "memory"
+tags = ["cuda-cpp-only", "scan", "csr", "warp-primitives", "fp32"]
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+build_timeout_sec = 900.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 51200
+gpus = 1
+gpu_types = ["L4", "H100"]
+workdir = "/workspace"
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 51200
+gpus = 1
+gpu_types = ["L4", "H100"]
+workdir = "/workspace"

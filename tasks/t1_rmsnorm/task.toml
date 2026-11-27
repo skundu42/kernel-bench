@@ -1,0 +1,47 @@
+schema_version = "1.4"
+artifacts = ["/workspace/submission"]
+
+[task]
+name = "skundu42/kernel-bench-t1-rmsnorm"
+version = "0.1.0"
+description = "Write a single-pass fused CUDA or Triton kernel for RMSNorm with FP32 variance accumulation."
+keywords = ["gpu", "cuda", "triton", "rmsnorm", "normalization", "tier-1"]
+
+[[task.authors]]
+name = "GPU Kernel Eval Contributors"
+
+[metadata]
+tier = 1
+difficulty = "easy"
+category = "reduction-normalization"
+allowed_stack = "cuda_or_triton"
+roofline_mode = "memory"
+tags = ["rmsnorm", "reduction", "fp16", "bf16"]
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+build_timeout_sec = 900.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 51200
+gpus = 1
+gpu_types = ["L4", "H100"]
+workdir = "/workspace"
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 51200
+gpus = 1
+gpu_types = ["L4", "H100"]
+workdir = "/workspace"

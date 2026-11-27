@@ -1,0 +1,47 @@
+schema_version = "1.4"
+artifacts = ["/workspace/submission"]
+
+[task]
+name = "skundu42/kernel-bench-t1-softmax-online"
+version = "0.1.0"
+description = "Write a numerically stable online tiled Softmax kernel supporting rows up to 65,536 elements and extreme logits."
+keywords = ["gpu", "cuda", "triton", "softmax", "online", "tier-1"]
+
+[[task.authors]]
+name = "GPU Kernel Eval Contributors"
+
+[metadata]
+tier = 1
+difficulty = "easy"
+category = "reduction-normalization"
+allowed_stack = "cuda_or_triton"
+roofline_mode = "memory"
+tags = ["softmax", "online-softmax", "fp16", "bf16", "fp32"]
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+build_timeout_sec = 900.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 51200
+gpus = 1
+gpu_types = ["L4", "H100"]
+workdir = "/workspace"
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 51200
+gpus = 1
+gpu_types = ["L4", "H100"]
+workdir = "/workspace"

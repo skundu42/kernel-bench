@@ -1,0 +1,22 @@
+[project]
+name = "kernel-bench"
+version = "0.1.0"
+description = "End-to-end Harbor evaluation benchmark for custom NVIDIA GPU kernels (CUDA C++ and Triton)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100

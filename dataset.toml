@@ -1,0 +1,62 @@
+[dataset]
+name = "skundu42/kernel-bench"
+version = "0.1.0"
+description = "End-to-end Harbor evaluation benchmark for custom NVIDIA GPU kernels (CUDA C++ and Triton) across 4 difficulty tiers."
+keywords = [ "gpu", "cuda", "triton", "kernels", "performance", "systems",]
+[[dataset.authors]]
+name = "Kernel Bench Contributors"
+
+
+[[tasks]]
+name = "skundu42/kernel-bench-t1-fused-gelu-bias"
+digest = "sha256:74f6766a6026c5ded035cf7ddf84f3b3e5e370f97f71e67ed79337318fdd4c33"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t1-rmsnorm"
+digest = "sha256:1f1050d77bdefc613b78055cc613558a40a49790a6d10b794223f5648fd4a806"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t1-softmax-online"
+digest = "sha256:74738cb178b9d25d5752f24badcd44e90cc72d38792cf6827dd9ea2cfb9b05b0"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t2-fused-cross-entropy-fwd-bwd"
+digest = "sha256:20f0d23eb614649e6dac15a1b4c2277a94ef5f04e9ea74a13d4217d7324d1b95"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t2-rmsnorm-backward"
+digest = "sha256:accc943eadf66b292934b3caf79eab518a10d991f9087db7a11c467740b7c49f"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t2-rope-fused-qk"
+digest = "sha256:ee80ef84f1b97043b1d07e7229f73dab6fcbcc662cc76deaad0e84efaacb6d44"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t3-depthwise-conv2d"
+digest = "sha256:b38ccaa0d13c841d04daa7c57c3274868ed685ba4a1762047a1f601ed9d9e176"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t3-segmented-prefix-scan"
+digest = "sha256:a45af8143343e5b487988b619c111a09c3a9c6618674b61ed113c4b85a280ca9"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t3-tiled-gemm-fp16"
+digest = "sha256:7b0cc4de9bbfc1f991e33940ea64f6d9ef4870a0b90d24a5186555f2608eda0c"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t4-fused-moe-top2-dispatch"
+digest = "sha256:094d898fc71634a8510cd75d7d49f114da6b23d4c3fa811f601343076c9ce66d"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t4-int4-weight-only-gemm"
+digest = "sha256:2d30300e1c188540d430ec7ba11faa5425eaa277e32395430b05fa96e0168015"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t4-paged-attention-decode"
+digest = "sha256:10828fdf678f1be8a21d7db2d5735d0cf3cd6c7308bbef1c3947bf9c2573863f"
+
+
+[[files]]
+path = "metric.py"
+digest = "sha256:e6feb62fc2240f72d74f7080c7b0a131efd59bbdead648eda64c06bb0467e8e4"
+
