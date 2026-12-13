@@ -3,7 +3,7 @@ artifacts = ["/workspace/submission"]
 
 [task]
 name = "skundu42/kernel-bench-t3-depthwise-conv2d"
-version = "0.1.0"
+version = "0.2.0"
 description = "Write a fused 2D spatial CUDA or Triton kernel for Depthwise Conv2D + Bias + SiLU supporting 3x3, 5x5, 7x7 kernels and stride 1 or 2."
 keywords = ["gpu", "cuda", "triton", "conv2d", "depthwise", "silu", "tier-3"]
 

@@ -3,7 +3,7 @@ artifacts = ["/workspace/submission"]
 
 [task]
 name = "skundu42/kernel-bench-t1-softmax-online"
-version = "0.1.0"
+version = "0.2.0"
 description = "Write a numerically stable online tiled Softmax kernel supporting rows up to 65,536 elements and extreme logits."
 keywords = ["gpu", "cuda", "triton", "softmax", "online", "tier-1"]
 

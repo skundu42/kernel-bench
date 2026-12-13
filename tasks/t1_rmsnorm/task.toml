@@ -3,7 +3,7 @@ artifacts = ["/workspace/submission"]
 
 [task]
 name = "skundu42/kernel-bench-t1-rmsnorm"
-version = "0.1.0"
+version = "0.2.0"
 description = "Write a single-pass fused CUDA or Triton kernel for RMSNorm with FP32 variance accumulation."
 keywords = ["gpu", "cuda", "triton", "rmsnorm", "normalization", "tier-1"]
 

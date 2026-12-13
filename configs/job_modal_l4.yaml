@@ -12,6 +12,12 @@ environment:
   type: modal
   delete: true
   override_gpus: 1
+  env:
+    KERNEL_BENCH_TARGET_GPU: L4
+  kwargs:
+    # ModalEnvironment targets task.toml gpu_types[0] ("L4") with 1 GPU
+    labels:
+      gpu_type: L4
 
 metrics:
   - type: uv-script

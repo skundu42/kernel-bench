@@ -3,7 +3,7 @@ artifacts = ["/workspace/submission"]
 
 [task]
 name = "skundu42/kernel-bench-t3-tiled-gemm-fp16"
-version = "0.1.0"
+version = "0.2.0"
 description = "Write a custom CUDA C++ (__global__) FP16 GEMM kernel with shared-memory tiling and FP32 accumulation without cuBLAS or Triton."
 keywords = ["gpu", "cuda", "cuda-cpp", "gemm", "wmma", "tensor-cores", "tier-3"]
 

@@ -13,7 +13,7 @@ SAMPLE_SHAPES = [
 
 
 def reference(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
-    return torch.matmul(a, b)
+    return torch.matmul(a.float(), b.float()).to(torch.float16)
 
 
 def make_inputs(m: int, n: int, k: int, *, device: str = "cuda", seed: int = 0):

@@ -3,7 +3,7 @@ artifacts = ["/workspace/submission"]
 
 [task]
 name = "skundu42/kernel-bench-t2-rope-fused-qk"
-version = "0.1.0"
+version = "0.2.0"
 description = "Write a fused CUDA or Triton kernel applying NeoX-style Rotary Position Embeddings jointly to GQA Q and K tensors with position_ids gathering."
 keywords = ["gpu", "cuda", "triton", "rope", "gqa", "transformer", "tier-2"]
 

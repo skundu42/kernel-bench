@@ -1,0 +1,47 @@
+schema_version = "1.4"
+artifacts = ["/workspace/submission"]
+
+[task]
+name = "skundu42/kernel-bench-t4-flash-attention2-causal-prefill"
+version = "0.2.0"
+description = "Write a custom Triton or CUDA C++ FlashAttention-2 causal GQA prefill kernel with 2D SRAM tiling, online softmax, causal upper-triangle skipping, and strict O(N) VRAM."
+keywords = ["gpu", "cuda", "triton", "flash-attention", "attention", "gqa", "causal", "prefill", "tier-4"]
+
+[[task.authors]]
+name = "GPU Kernel Eval Contributors"
+
+[metadata]
+tier = 4
+difficulty = "frontier"
+category = "compute-bound-flash-attention"
+allowed_stack = "cuda_or_triton"
+roofline_mode = "compute"
+tags = ["flash-attention-2", "causal", "gqa", "prefill", "online-softmax", "fp16", "bf16"]
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+build_timeout_sec = 900.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 51200
+gpus = 1
+gpu_types = ["L4", "H100"]
+workdir = "/workspace"
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 51200
+gpus = 1
+gpu_types = ["L4", "H100"]
+workdir = "/workspace"

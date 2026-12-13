@@ -10,6 +10,8 @@ environment:
   type: docker
   delete: true
   override_gpus: 1
+  env:
+    NVIDIA_VISIBLE_DEVICES: all
 
 metrics:
   - type: uv-script

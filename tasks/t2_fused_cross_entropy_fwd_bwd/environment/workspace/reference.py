@@ -8,8 +8,8 @@ import torch.nn.functional as F
 SAMPLE_SHAPES = [
     (256, 32000),
     (1024, 50257),
+    (1024, 128256),
     (2048, 128256),
-    (4096, 128256),
 ]
 
 
@@ -36,11 +36,19 @@ def reference(
     return loss.to(torch.float32), probs.to(logits.dtype)
 
 
-def make_inputs(n: int, v: int, *, dtype=torch.bfloat16, device: str = "cuda", seed: int = 0):
+def make_inputs(
+    n: int,
+    v: int,
+    *,
+    dtype=torch.bfloat16,
+    device: str = "cuda",
+    seed: int = 0,
+    ignore_index: int = -100,
+):
     g = torch.Generator(device="cpu").manual_seed(seed)
     logits = torch.randn((n, v), generator=g, dtype=torch.float32).to(device=device, dtype=dtype)
     targets = torch.randint(0, v, (n,), generator=g, dtype=torch.int64)
     # Mark ~10% as ignored
     ignore_mask = torch.rand((n,), generator=g) < 0.1
-    targets[ignore_mask] = -100
-    return (logits, targets.to(device=device), -100)
+    targets[ignore_mask] = ignore_index
+    return (logits, targets.to(device=device), ignore_index)

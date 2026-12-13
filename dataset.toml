@@ -1,62 +1,75 @@
 [dataset]
 name = "skundu42/kernel-bench"
-version = "0.1.0"
+version = "0.2.0"
 description = "End-to-end Harbor evaluation benchmark for custom NVIDIA GPU kernels (CUDA C++ and Triton) across 4 difficulty tiers."
-keywords = [ "gpu", "cuda", "triton", "kernels", "performance", "systems",]
+keywords = ["gpu", "cuda", "triton", "kernels", "performance", "systems"]
 [[dataset.authors]]
 name = "Kernel Bench Contributors"
 
-
 [[tasks]]
 name = "skundu42/kernel-bench-t1-fused-gelu-bias"
-digest = "sha256:74f6766a6026c5ded035cf7ddf84f3b3e5e370f97f71e67ed79337318fdd4c33"
+digest = "sha256:fc743dd7925cb0385ba2ba5fa7b4fff79b242f154993d1c6aa0e828fefac9f28"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t1-fused-residual-layernorm"
+digest = "sha256:706d03e63525d730e772f80bcfddd2861ecc75b13768779217f25926a6cec4c1"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t1-rmsnorm"
-digest = "sha256:1f1050d77bdefc613b78055cc613558a40a49790a6d10b794223f5648fd4a806"
+digest = "sha256:e72436392ed43416038127a11f2186552003afe0ddc3578d88d751f88a8f2bc2"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t1-softmax-online"
-digest = "sha256:74738cb178b9d25d5752f24badcd44e90cc72d38792cf6827dd9ea2cfb9b05b0"
+digest = "sha256:1bec0458b1c9942a3a26412beae8ade8e0c01c3a5fd867a3533646880c1732b0"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t2-batched-topk-vocab"
+digest = "sha256:d4f1f577c3e9a2426db07c680b827c98a8292bcb7af9ff7a8220a496d41a5f44"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t2-fused-cross-entropy-fwd-bwd"
-digest = "sha256:20f0d23eb614649e6dac15a1b4c2277a94ef5f04e9ea74a13d4217d7324d1b95"
+digest = "sha256:f192b787fdc8fdc58863702bf7acf0c02cd75146532a2ac744dfd6eed399339c"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t2-rmsnorm-backward"
-digest = "sha256:accc943eadf66b292934b3caf79eab518a10d991f9087db7a11c467740b7c49f"
+digest = "sha256:6c63b57491d7f7e2882c03016fc119ba10606b508ac35ca2b0ac6fc9b8d4062e"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t2-rope-fused-qk"
-digest = "sha256:ee80ef84f1b97043b1d07e7229f73dab6fcbcc662cc76deaad0e84efaacb6d44"
+digest = "sha256:af91dae345ed2538a839d44974e595c76241b5ee535fc16f518c404f9d97d1c2"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t3-depthwise-conv2d"
-digest = "sha256:b38ccaa0d13c841d04daa7c57c3274868ed685ba4a1762047a1f601ed9d9e176"
+digest = "sha256:7261f615969194f0dd40e64f12a25f11f6bae19255aad87b1b5245d576723751"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t3-int8-scaled-gemm"
+digest = "sha256:417135c915a570362bb6944da6f16bcdbbedbb483717986b69cb9b80785638bc"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t3-segmented-prefix-scan"
-digest = "sha256:a45af8143343e5b487988b619c111a09c3a9c6618674b61ed113c4b85a280ca9"
+digest = "sha256:04847a8854aa4e7d929c500c45ad14383b5ff3b28ee282ac7671c5e441d938f4"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t3-tiled-gemm-fp16"
-digest = "sha256:7b0cc4de9bbfc1f991e33940ea64f6d9ef4870a0b90d24a5186555f2608eda0c"
+digest = "sha256:bcb0c5b9e28f2561ec0853b74893ae5e58a60a9c3b7299d64e1553143580239c"
+
+[[tasks]]
+name = "skundu42/kernel-bench-t4-flash-attention2-causal-prefill"
+digest = "sha256:d25fd0a5eaa4417325c6357fb2be67c5b24374fbdf91bbb6cc15b9a5df0a4510"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t4-fused-moe-top2-dispatch"
-digest = "sha256:094d898fc71634a8510cd75d7d49f114da6b23d4c3fa811f601343076c9ce66d"
+digest = "sha256:3d41f1d8c4dd7aa6707c129f4f7606f4a6c3d0075eab8f59dcd98ae65ccdfb22"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t4-int4-weight-only-gemm"
-digest = "sha256:2d30300e1c188540d430ec7ba11faa5425eaa277e32395430b05fa96e0168015"
+digest = "sha256:cce1cb387ccdfb84412d60da78502e6823a81eebf04071948f37258c757fc069"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t4-paged-attention-decode"
-digest = "sha256:10828fdf678f1be8a21d7db2d5735d0cf3cd6c7308bbef1c3947bf9c2573863f"
-
+digest = "sha256:36af7062bb8a2b8d50e5c3d980c37e0d57751ce20de6a34e93310b9f67e85b31"
 
 [[files]]
 path = "metric.py"
-digest = "sha256:e6feb62fc2240f72d74f7080c7b0a131efd59bbdead648eda64c06bb0467e8e4"
-
+digest = "sha256:da5101710acae7254b62a702257d934c59a8c2e3c679e076a56efed7e59d6a86"

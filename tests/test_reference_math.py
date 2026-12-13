@@ -1,11 +1,13 @@
-"""CPU mathematical validation for all 12 tasks' reference.py implementations."""
+"""CPU mathematical validation for all 16 tasks' reference.py and verify_task.py parity."""
 
 from __future__ import annotations
 
 import importlib.util
 import math
+import sys
 from pathlib import Path
 
+import pytest
 import torch
 import torch.nn.functional as F
 
@@ -18,6 +20,21 @@ def _load_ref(task_name: str):
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    return mod
+
+
+def _load_verify(task_name: str):
+    tests_dir = TASKS_DIR / task_name / "tests"
+    path = tests_dir / "verify_task.py"
+    spec = importlib.util.spec_from_file_location(f"vt_ref_{task_name}", path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(tests_dir))
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        if sys.path and sys.path[0] == str(tests_dir):
+            sys.path.pop(0)
     return mod
 
 
@@ -142,3 +159,66 @@ def test_t4_fused_moe_top2_dispatch_skewed():
     out = m.reference(x, logits, w1, w2)
     assert out.shape == (17, 32)
     assert torch.isfinite(out).all()
+
+
+def test_t1_fused_residual_layernorm():
+    m = _load_ref("t1_fused_residual_layernorm")
+    x, residual, w, b, eps = m.make_inputs(17, 127, dtype=torch.float32, device="cpu", seed=12)
+    x = x + 500.0  # Large-mean stability test
+    normed, res_out = m.reference(x, residual, w, b, eps)
+    expected_res = x + residual
+    expected_norm = F.layer_norm(expected_res, (127,), w, b, eps)
+    torch.testing.assert_close(res_out, expected_res, rtol=1e-5, atol=1e-5)
+    torch.testing.assert_close(normed, expected_norm, rtol=1e-4, atol=1e-4)
+
+
+def test_t2_batched_topk_vocab():
+    m = _load_ref("t2_batched_topk_vocab")
+    logits, k = m.make_inputs(7, 257, 16, dtype=torch.float32, device="cpu", seed=13)
+    vals, idxs = m.reference(logits, k)
+    assert vals.shape == (7, 16) and idxs.shape == (7, 16)
+    assert idxs.dtype == torch.int64
+    gathered = torch.gather(logits, 1, idxs)
+    torch.testing.assert_close(gathered, vals)
+    assert (vals[:, :-1] >= vals[:, 1:]).all()
+
+
+def test_t3_int8_scaled_gemm():
+    m = _load_ref("t3_int8_scaled_gemm")
+    a, b, a_s, b_s, bias = m.make_inputs(19, 37, 64, out_dtype=torch.float16, device="cpu", seed=14)
+    out = m.reference(a, b, a_s, b_s, bias)
+    expected = (
+        (a.to(torch.int32) @ b.to(torch.int32).t()).float()
+        * a_s[:, None]
+        * b_s[None, :]
+        + bias.float()[None, :]
+    ).to(torch.float16)
+    torch.testing.assert_close(out, expected, rtol=1e-3, atol=1e-3)
+
+
+def test_t4_flash_attention2_causal_prefill():
+    m = _load_ref("t4_flash_attention2_causal_prefill")
+    q, k, v, scale = m.make_inputs(2, 8, 2, 37, 64, dtype=torch.float32, device="cpu", seed=15)
+    out = m.reference(q, k, v, scale)
+    expected = F.scaled_dot_product_attention(
+        q, k, v, is_causal=True, enable_gqa=True, scale=scale
+    )
+    torch.testing.assert_close(out, expected, rtol=1e-4, atol=1e-4)
+
+
+@pytest.mark.parametrize("task_dir", sorted(p for p in TASKS_DIR.iterdir() if p.is_dir()))
+def test_reference_py_matches_hidden_verify_ref_fn(task_dir: Path):
+    """Cross-check workspace reference.py matches hidden verify_task.py ref_fn on CPU."""
+    ref_mod = _load_ref(task_dir.name)
+    ver_mod = _load_verify(task_dir.name)
+    spec = ver_mod.build_spec()
+    case = spec.correctness_cases[0]
+    inputs = case.input_factory(42)
+    out_public = ref_mod.reference(*inputs)
+    out_hidden = spec.ref_fn(*inputs)
+    p_tup = out_public if isinstance(out_public, tuple) else (out_public,)
+    h_tup = out_hidden if isinstance(out_hidden, tuple) else (out_hidden,)
+    assert len(p_tup) == len(h_tup)
+    for po, ho in zip(p_tup, h_tup):
+        assert po.shape == ho.shape and po.dtype == ho.dtype
+        torch.testing.assert_close(po.float(), ho.float(), rtol=1e-4, atol=1e-4)

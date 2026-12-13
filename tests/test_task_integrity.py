@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -11,7 +13,22 @@ import pytest
 from harness.sync_tasks import sync_all
 
 ROOT = Path(__file__).resolve().parent.parent
-HARBOR_PY = Path("/Users/sk/.local/share/uv/tools/harbor/bin/python")
+EXPECTED_TASK_COUNT = 16
+
+
+def _find_harbor_python() -> Path | None:
+    env_py = os.environ.get("HARBOR_PYTHON")
+    if env_py and Path(env_py).is_file():
+        return Path(env_py)
+    harbor_bin = shutil.which("harbor")
+    if harbor_bin:
+        candidate = Path(harbor_bin).resolve().parent / "python"
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+HARBOR_PY = _find_harbor_python()
 
 
 def test_harness_sync_and_dataset_parity():
@@ -20,7 +37,7 @@ def test_harness_sync_and_dataset_parity():
 
 def test_harbor_cli_lint_all_tasks():
     task_dirs = sorted(str(p) for p in (ROOT / "tasks").iterdir() if p.is_dir())
-    assert len(task_dirs) == 12
+    assert len(task_dirs) == EXPECTED_TASK_COUNT
     proc = subprocess.run(
         ["harbor", "lint", *task_dirs],
         cwd=str(ROOT),
@@ -30,9 +47,9 @@ def test_harbor_cli_lint_all_tasks():
     assert proc.returncode == 0, f"harbor lint failed:\n{proc.stdout}\n{proc.stderr}"
 
 
-@pytest.mark.skipif(not HARBOR_PY.exists(), reason="Harbor python runtime not found")
+@pytest.mark.skipif(HARBOR_PY is None, reason="Harbor python runtime not found")
 def test_harbor_sdk_models_and_digests():
-    """Validate all 12 TaskConfig, DatasetManifest, Packager digests, and 4 JobConfigs via Harbor SDK."""
+    """Validate all 16 TaskConfig, DatasetManifest, Packager digests, and 4 JobConfigs via Harbor SDK."""
     code = f"""
 import tomllib, yaml
 from pathlib import Path
@@ -44,7 +61,7 @@ from harbor.publisher.packager import Packager
 
 root = Path({str(ROOT)!r})
 manifest = DatasetManifest.from_toml_file(root / "dataset.toml")
-assert len(manifest.tasks) == 12, len(manifest.tasks)
+assert len(manifest.tasks) == {EXPECTED_TASK_COUNT}, len(manifest.tasks)
 assert len(manifest.files) == 1 and manifest.files[0].path == "metric.py"
 assert manifest.files[0].digest == f"sha256:{{Packager.compute_file_hash(root / 'metric.py')}}"
 

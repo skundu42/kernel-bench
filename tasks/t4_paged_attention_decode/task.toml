@@ -3,7 +3,7 @@ artifacts = ["/workspace/submission"]
 
 [task]
 name = "skundu42/kernel-bench-t4-paged-attention-decode"
-version = "0.1.0"
+version = "0.2.0"
 description = "Write a custom CUDA or Triton FlashDecoding / PagedAttention kernel for GQA autoregressive decode over non-contiguous KV-cache blocks."
 keywords = ["gpu", "cuda", "triton", "paged-attention", "flash-decoding", "gqa", "kv-cache", "tier-4"]
 

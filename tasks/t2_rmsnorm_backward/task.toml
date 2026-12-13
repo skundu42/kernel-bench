@@ -3,7 +3,7 @@ artifacts = ["/workspace/submission"]
 
 [task]
 name = "skundu42/kernel-bench-t2-rmsnorm-backward"
-version = "0.1.0"
+version = "0.2.0"
 description = "Write a fused CUDA or Triton backward kernel for RMSNorm computing both dx and dweight without autograd."
 keywords = ["gpu", "cuda", "triton", "rmsnorm", "backward", "training", "tier-2"]
 

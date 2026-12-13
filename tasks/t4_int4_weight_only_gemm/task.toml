@@ -3,7 +3,7 @@ artifacts = ["/workspace/submission"]
 
 [task]
 name = "skundu42/kernel-bench-t4-int4-weight-only-gemm"
-version = "0.1.0"
+version = "0.2.0"
 description = "Write a custom CUDA C++ (__global__) W4A16 INT4 weight-only dequantizing GEMM kernel supporting decode (M=1..16) and prefill regimes."
 keywords = ["gpu", "cuda", "cuda-cpp", "quantization", "int4", "w4a16", "gemm", "tier-4"]
 

@@ -3,7 +3,7 @@ artifacts = ["/workspace/submission"]
 
 [task]
 name = "skundu42/kernel-bench-t2-fused-cross-entropy-fwd-bwd"
-version = "0.1.0"
+version = "0.2.0"
 description = "Write a memory-efficient chunked online Cross-Entropy forward+backward kernel supporting 128k vocabulary without materializing [N, V] FP32 softmax."
 keywords = ["gpu", "cuda", "triton", "cross-entropy", "backward", "memory-bound", "tier-2"]
 

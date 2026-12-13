@@ -3,7 +3,7 @@ artifacts = ["/workspace/submission"]
 
 [task]
 name = "skundu42/kernel-bench-t3-segmented-prefix-scan"
-version = "0.1.0"
+version = "0.2.0"
 description = "Write a custom CUDA C++ (__global__) multi-block segmented inclusive prefix sum over CSR offsets without Thrust or CUB."
 keywords = ["gpu", "cuda", "cuda-cpp", "prefix-scan", "segmented-scan", "tier-3"]
 

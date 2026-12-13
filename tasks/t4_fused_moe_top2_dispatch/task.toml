@@ -3,7 +3,7 @@ artifacts = ["/workspace/submission"]
 
 [task]
 name = "skundu42/kernel-bench-t4-fused-moe-top2-dispatch"
-version = "0.1.0"
+version = "0.2.0"
 description = "Write a custom CUDA or Triton grouped MoE Top-2 routing, SwiGLU expert FFN, and weighted combine kernel handling skewed routing."
 keywords = ["gpu", "cuda", "triton", "moe", "mixture-of-experts", "swiglu", "tier-4"]
 

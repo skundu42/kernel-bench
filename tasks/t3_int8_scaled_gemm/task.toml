@@ -1,0 +1,47 @@
+schema_version = "1.4"
+artifacts = ["/workspace/submission"]
+
+[task]
+name = "skundu42/kernel-bench-t3-int8-scaled-gemm"
+version = "0.2.0"
+description = "Write a custom Triton or CUDA C++ W8A8 INT8 Tensor Core GEMM with exact INT32 accumulation and fused per-row/per-channel dequantization + bias epilogue."
+keywords = ["gpu", "cuda", "triton", "int8", "gemm", "quantization", "tensor-cores", "tier-3"]
+
+[[task.authors]]
+name = "GPU Kernel Eval Contributors"
+
+[metadata]
+tier = 3
+difficulty = "hard"
+category = "compute-bound-quantized-gemm"
+allowed_stack = "cuda_or_triton"
+roofline_mode = "compute"
+tags = ["int8", "w8a8", "gemm", "tensor-cores", "quantization", "epilogue"]
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+build_timeout_sec = 900.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 51200
+gpus = 1
+gpu_types = ["L4", "H100"]
+workdir = "/workspace"
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 51200
+gpus = 1
+gpu_types = ["L4", "H100"]
+workdir = "/workspace"
