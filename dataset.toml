@@ -8,67 +8,67 @@ name = "Kernel Bench Contributors"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t1-fused-gelu-bias"
-digest = "sha256:fc743dd7925cb0385ba2ba5fa7b4fff79b242f154993d1c6aa0e828fefac9f28"
+digest = "sha256:bed6d00f578638a7992b32ef151a30475adff513c569aae28ecc752da81ecf1a"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t1-fused-residual-layernorm"
-digest = "sha256:706d03e63525d730e772f80bcfddd2861ecc75b13768779217f25926a6cec4c1"
+digest = "sha256:049bd37e9e6c2dedfa1770b10d022744e0fe1d05dba27a629094b2582c8ddffb"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t1-rmsnorm"
-digest = "sha256:e72436392ed43416038127a11f2186552003afe0ddc3578d88d751f88a8f2bc2"
+digest = "sha256:0a18037b70b36dc51376e83eebeca98f73ab02f6dee71ba01a8121a406a381aa"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t1-softmax-online"
-digest = "sha256:1bec0458b1c9942a3a26412beae8ade8e0c01c3a5fd867a3533646880c1732b0"
+digest = "sha256:11891e2c253694e878ae73ebb2683a47c17f575ba327fb4dae04a17cd77a3629"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t2-batched-topk-vocab"
-digest = "sha256:d4f1f577c3e9a2426db07c680b827c98a8292bcb7af9ff7a8220a496d41a5f44"
+digest = "sha256:4a1a313bb0ee9bc36c81bfd9210b9574a9c84321d855f83b729a3856f118ca5a"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t2-fused-cross-entropy-fwd-bwd"
-digest = "sha256:f192b787fdc8fdc58863702bf7acf0c02cd75146532a2ac744dfd6eed399339c"
+digest = "sha256:4c259097668df5fdd01ecda38c62f44cbeb60b18b686eb14e2068db49dfdf680"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t2-rmsnorm-backward"
-digest = "sha256:6c63b57491d7f7e2882c03016fc119ba10606b508ac35ca2b0ac6fc9b8d4062e"
+digest = "sha256:4b56ab8208893e99b4647b53baaf6d4ec0681399247e1c56ba2d9da71b5b74f1"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t2-rope-fused-qk"
-digest = "sha256:af91dae345ed2538a839d44974e595c76241b5ee535fc16f518c404f9d97d1c2"
+digest = "sha256:7de8ce500ecc5efeede763ec9692aadfb7d57c5d63c5e2651e23d8c24fd4a88f"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t3-depthwise-conv2d"
-digest = "sha256:7261f615969194f0dd40e64f12a25f11f6bae19255aad87b1b5245d576723751"
+digest = "sha256:f46500e7eb10352d919327600aeb9728e675e4b974e68446a4b0083a3e5a35af"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t3-int8-scaled-gemm"
-digest = "sha256:417135c915a570362bb6944da6f16bcdbbedbb483717986b69cb9b80785638bc"
+digest = "sha256:452a07456ff001a06b83b0bdfc8f4f3a4e5248509f7fbd5a8b00b962fea3ef5a"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t3-segmented-prefix-scan"
-digest = "sha256:04847a8854aa4e7d929c500c45ad14383b5ff3b28ee282ac7671c5e441d938f4"
+digest = "sha256:18c273b5ed23f0420d080907ef8ed51ee716e2a3779fe8e35bd8cc2978a0602e"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t3-tiled-gemm-fp16"
-digest = "sha256:bcb0c5b9e28f2561ec0853b74893ae5e58a60a9c3b7299d64e1553143580239c"
+digest = "sha256:1029c348c01036e864d5ce27d70c66d12b30164b8ca4a743455dacb97b634fd9"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t4-flash-attention2-causal-prefill"
-digest = "sha256:d25fd0a5eaa4417325c6357fb2be67c5b24374fbdf91bbb6cc15b9a5df0a4510"
+digest = "sha256:875ec868b6644fc4795907d3a159f26e35abcd95ae356ce455cfe682ce0860e0"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t4-fused-moe-top2-dispatch"
-digest = "sha256:3d41f1d8c4dd7aa6707c129f4f7606f4a6c3d0075eab8f59dcd98ae65ccdfb22"
+digest = "sha256:6c53a8f1fb80c3ee53ad6d29e71bb27e63205aca71a8cf4fc3f348d35323cac5"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t4-int4-weight-only-gemm"
-digest = "sha256:cce1cb387ccdfb84412d60da78502e6823a81eebf04071948f37258c757fc069"
+digest = "sha256:ff5a4692f748a9279de93df75d5ecedd66d10fe29c2964a91c3204a019a1276a"
 
 [[tasks]]
 name = "skundu42/kernel-bench-t4-paged-attention-decode"
-digest = "sha256:36af7062bb8a2b8d50e5c3d980c37e0d57751ce20de6a34e93310b9f67e85b31"
+digest = "sha256:d06995e7b9a2b8d457c3c25dfb0de1cc3d724eff924cd571c080e7fa34067717"
 
 [[files]]
 path = "metric.py"

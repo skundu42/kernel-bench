@@ -8,9 +8,10 @@ import math
 import os
 import sys
 import time
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from .anticheat import (
     AuditResult,
@@ -127,8 +128,10 @@ def default_tensor_check(
             )
             return (
                 False,
-                f"Output #{idx} mismatch (max_abs={max_abs:.5g}, max_rel={max_rel:.5g}, "
-                f"rtol={rtol}, atol={atol}).",
+                (
+                    f"Output #{idx} mismatch (max_abs={max_abs:.5g}, max_rel={max_rel:.5g}, "
+                    f"rtol={rtol}, atol={atol})."
+                ),
             )
     return True, "ok"
 
@@ -289,11 +292,11 @@ def _benchmark_shape_isolated(
     order = ("eager", "compiled", "sub")
     checked_timed_output = False
 
-    def _run_round(r_idx: int) -> None:
+    def _run_round(r_idx: int, base_pool: list[tuple[Any, ...]] = pool) -> None:
         nonlocal checked_timed_output
         # Refresh round inputs on odd rounds for smaller shapes to break static-pool caching
         use_fresh = (r_idx % 2 == 1) and (inp_bytes <= 64 * 1024 * 1024)
-        round_pool = [b_case.input_factory(9200 + r_idx * 16 + i) for i in range(2)] if use_fresh else pool
+        round_pool = [b_case.input_factory(9200 + r_idx * 16 + i) for i in range(2)] if use_fresh else base_pool
 
         rotated = order[r_idx % 3 :] + order[: r_idx % 3]
         for label in rotated:

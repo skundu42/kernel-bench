@@ -84,7 +84,8 @@ def test_spot_check_catches_data_ptr_memoization_and_restores_input():
     # Prime the cheat cache on the exact tensor data_ptr()
     _ = memoizing_cheat_fn(x)
 
-    checker = lambda o, r: default_tensor_check(o, r, rtol=1e-3, atol=1e-3)
+    def checker(o, r):
+        return default_tensor_check(o, r, rtol=1e-3, atol=1e-3)
 
     # Honest kernel passes AND input buffer is restored verbatim
     _spot_check_no_timing_cache(sub_fn=honest_fn, ref_fn=ref_fn, inputs=(x,), check_fn=checker)

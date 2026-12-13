@@ -197,7 +197,6 @@ def _worker_main(rpc_dir: Path, submission_dir: Path) -> int:
     bench_stream = None
     l2_buf = None
     pre_import_alloc = 0
-    pre_import_free = 0
 
     if torch.cuda.is_available():
         torch.cuda.init()
@@ -206,10 +205,6 @@ def _worker_main(rpc_dir: Path, submission_dir: Path) -> int:
         gc.collect()
         torch.cuda.synchronize()
         pre_import_alloc = int(torch.cuda.memory_allocated())
-        try:
-            pre_import_free = int(torch.cuda.mem_get_info()[0])
-        except Exception:
-            pre_import_free = 0
 
     def reply(obj: dict[str, Any]) -> None:
         sys.stdout.write(json.dumps(obj) + "\n")
